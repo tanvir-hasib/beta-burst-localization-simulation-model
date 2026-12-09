@@ -3,3 +3,12 @@ burst_sim_results/*.fif
 burst_sim_results/offline_subjects/
 __pycache__/
 .ipynb_checkpoints/
+
+# large inputs and intermediate outputs of the real-data notebooks (regenerated; see README)
+real_data/eegmmidb/
+real_data/pd_beta_three/preprocessed/
+real_data/pd_beta_three/cache/
+real_data/pd_beta_three/**/*.fif
+real_data/pd_beta_three/**/*.npz
+real_data/pd_beta_three/**/*.npy
+real_data/pd_beta_three/**/*.pkl

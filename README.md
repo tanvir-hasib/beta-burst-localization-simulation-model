@@ -20,6 +20,11 @@ at all.**
 > MNE's `biosemi32` template positions sit about 2 cm posterior on fsaverage; in version 1 this produced an
 > apparent M1 → premotor bias that is now gone. All numbers below are from the corrected run.
 
+> **Version 3 (Dec 2026), second revision.** Adds five notebooks in `real_data/` (threshold sweep, mu rhythm,
+> burst models, circularity of the true-source filter, location nulls, a real-data positive control on PhysioNet
+> EEGMMIDB, calibration uncertainty, per-session filters, 32-channel montage). The simulation notebook and every
+> published table of versions 1–2 are unchanged. See [Revision analyses](#revision-analyses-version-3).
+
 > **Scope.** One template head (fsaverage), one montage (BioSemi-32 channel names at 10-05 positions), simulated bursts. The framework shows
 > what such a pipeline can and cannot resolve; it does not validate any particular real-data map. All
 > numbers below come from the reference run (20 seeds per cell, 120 s recordings).
@@ -208,7 +213,7 @@ Wilcoxon signed-rank tests, n = 15.
 ## Real-data analysis (`real_data/`)
 
 The `real_data/` folder applies the validated pipeline to three open resting-state EEG cohorts from OpenNeuro.
-It holds every analysis reported in the paper *Simulation-based validation of scalp EEG beta-burst imaging in Parkinson's disease*.
+It holds every analysis reported in the paper *Detection, not source imaging, limits scalp EEG localization of beta bursts: a ground-truth simulation with application to Parkinson's disease*.
 
 ### Data
 
@@ -219,6 +224,9 @@ Download the three datasets from OpenNeuro (BIDS format):
 | San Diego | [ds002778](https://openneuro.org/datasets/ds002778) | 1.0.5 | 15 PD (OFF/ON) + 16 HC, 32-ch BioSemi |
 | New Mexico | [ds003490](https://openneuro.org/datasets/ds003490) | 1.1.0 | 25 PD (OFF/ON) + 25 HC, 64-ch BrainVision |
 | Iowa | [ds004584](https://openneuro.org/datasets/ds004584) | 1.0.0 | 100 PD (ON) + 49 HC, 64-ch BrainVision |
+
+The positive control (notebook 7) also uses [PhysioNet EEGMMIDB](https://physionet.org/content/eegmmidb/1.0.0/)
+(109 participants, 64 channels, 160 Hz). It is downloaded automatically (≈ 0.8 GB) into `real_data/eegmmidb/`.
 
 Then set the three `"root"` paths in the `DATASETS` dictionary in the settings cell of `pd_beta_three_datasets.ipynb` to where you saved them.
 
@@ -233,10 +241,20 @@ Run the notebooks from inside `real_data/`, in this order. All outputs are writt
 | 3 | `revision_analyses.ipynb` | Sensitivity analyses: software versions and source-space overlap; simulation with the real-data detector; region-specific SNR calibration; model sensitivity (patch size, frequency, two generators, STN, EMG); quality-gate sensitivity; amplitude decomposition; extended split-half reliability; 200/100 surrogates; random-effects table, bootstrap CIs, minimum detectable effects, TOST | Sections 2.10, 3.1.7–3.1.8; Tables 8, S1–S6 | 4–5 h |
 | 4 | `harmonic_check.ipynb` | Why the real-data detector fails at high SNR: the second harmonic of non-sinusoidal bursts biases the gate's aperiodic fit | Table 9 | ~20 min |
 | 5 | `waveform_check.ipynb` | Burst amplitude under four aperiodic models (incl. FOOOF), gate re-run with a harmonic-safe fit, waveform shape (sharpness, rise–decay asymmetry, harmonic excess) | Section 3.5.4; Table 14 | ~10 min |
+| 6 | `sim_extensions.ipynb` | S1 threshold sweep (50th–97.5th percentile; best fixed, per-recording and error-minimising thresholds, all chosen with the ground truth) and matching windows; S2 sensorimotor mu rhythm with its 20 Hz harmonic; S3 variable and Jansen–Rit burst generators; S4 L PMd error distribution; S5 circularity of the true-source beamformer | Experiments 5–7; Tables S13–S15, S19 | ~3.5 h |
+| 7 | `positive_control.ipynb` | Known-answer test on real EEG: post-movement beta rebound after left/right fist movements (EEGMMIDB), ICA + ICLabel, the paper's detector and threshold, contralateral vs ipsilateral map maxima, observed vs simulation-predicted error | Positive control; Table S17 | ~1–2 h (incl. download) |
+| 8 | `real_controls.ipynb` | C1 location nulls (timing surrogates, spatial surrogates, background-only simulations; tested first on simulated recordings); C2 Iowa models with/without MoCA; C3 rank-biserial effect sizes; C4 participant flow | Tables S16, S18 | ~1.5 h |
+| 9 | `review2_checks.ipynb` | B2 SNR calibration with propagated uncertainty; B5 shared vs per-session GED filters (OFF/ON); B6 positive control on the 32-channel BioSemi subset; T2 losses at the 40-s criterion | Tables S20–S21; calibration-curve and 32-channel figures | ~1.5 h |
+| – | `run_all_controls.ipynb` | Optional driver: rebuilds covariates, runs notebook 7, (optionally) Part A preprocessing, checks the rebuilt EEG against the published values, then notebook 8 | – | – |
 
 \*On a desktop PC (Intel i7, 64 GB RAM). Most of the time in notebook 3 goes to the map surrogates. Set `N_SURR_MAPS = 0` to skip them.
 
-Notebooks 3–5 do not repeat the main analysis. They import the functions of the notebook before them and read its cached outputs. Notebook 1 loads the simulation framework from `../beta_burst_sim.ipynb`.
+Notebooks 6, 8 and 9 need the preprocessed EEG and the caches of notebooks 1 and 3. `preprocessed/` is not in the
+repository: regenerate it with Part A of notebook 1 (or `run_all_controls.ipynb` with `"3_preprocessing": True`)
+before running them. ICA uses a fixed seed; rebuilt New Mexico recordings can differ slightly from the published run
+(OFF/ON d_z by up to 0.09, reported in the paper's Limitations).
+
+Notebooks 3–9 do not repeat the main analysis. They import the functions of the notebook before them and read its cached outputs. Notebook 1 loads the simulation framework from `../beta_burst_sim.ipynb`.
 
 ### Outputs
 
@@ -246,6 +264,11 @@ real_data/pd_beta_three/
     cache/          head models and calibration simulations     (not in the repository)
     results/        per-recording tables, statistics, meta-analysis     → copied to real_data/results/
     revision/       R0–R7, H1 and W1 tables of the sensitivity analyses → copied to real_data/results/revision/
+    extensions/     S1–S5 tables (notebook 6)                           → real_data/results/extensions/
+    positive_control_ica/       EEGMMIDB positive control, 64 channels (notebook 7) → real_data/results/positive_control/
+    positive_control_ica_32ch/  the same on the 32-channel subset (notebook 9)      → real_data/results/positive_control_32ch/
+    controls/       C1–C4 tables (notebook 8)                            → real_data/results/controls/
+    review2/        B2, B5, B6, T2 tables and figures (notebook 9)       → real_data/results/review2/
     figures/        all real-data figures                               → copied to real_data/figures/
 ```
 
@@ -254,6 +277,27 @@ The CSV files in `real_data/results/` and the figures in `real_data/figures/` ar
 ### Additional requirements
 
 The real-data notebooks need `mne-icalabel`, `onnxruntime` and `python-picard` (preprocessing), and `fooof` (notebook 5). All are listed in `requirements.txt`.
+
+## Revision analyses (version 3)
+
+Main findings of the notebooks added in the second revision (numbers as in the revised paper):
+
+- **Detection is the bottleneck, not the threshold.** Below 0 dB even the best threshold chosen with the ground truth
+  leaves the dSPM error at 44–53 mm (−10 dB), against 11 mm with the true burst times (`sim_extensions`, S1).
+- **The true-source beamformer is circular.** Events picked by a filter aimed at a region reproduce that region's
+  topography even in burst-free data (maps 4–11 mm (LCMV) and 18–23 mm (dSPM) from the filter target), because
+  E[topography] ∝ C·w ∝ g. Its rows are not evidence about detection (S5).
+- **Mu rhythm and burst model.** Conclusions hold with a sensorimotor mu rhythm (with harmonic) in the background and
+  with variable or Jansen–Rit bursts (S2, S3).
+- **Positive control on real EEG.** Post-movement beta rebound (EEGMMIDB, 87 subjects, 124 gated participant-hands):
+  LCMV maxima were contralateral in 72 and ipsilateral in 34 cases; group maps lie 1.0 / 8.4 mm from the hand areas,
+  single recordings 34 mm (simulation predicts 21 mm). With 32 channels: 88 vs 30, group maps 1.0 / 10.6 mm.
+- **Location nulls.** Of 167 PD-cohort recordings, LCMV rejected the location null in 1 (about 33 expected if every
+  recording had a −5 dB generator).
+- **Calibration uncertainty.** The calibration curve is flat below −7.5 dB; cohort median SNRs are −3.3, −5.1 and
+  −6.4 dB, with expected dSPM errors of 18.6, 14.4 and 28.4 mm (M1 calibration).
+- **Shared OFF/ON filter.** Shared and per-session patterns agree (|r| 0.84–0.96); per-session filters change d_z by
+  ≤ 0.45 and no contrast reaches p < 0.05.
 
 ## Practical recommendations for real data
 
