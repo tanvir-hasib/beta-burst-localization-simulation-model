@@ -1,0 +1,12 @@
+dataset,group,subjects_preprocessed,enough_clean_data,passed_gate
+San Diego,all,25,25,23
+San Diego,HC,11,11,9
+San Diego,PD,14,14,14
+New Mexico,all,44,42,38
+New Mexico,HC,18,18,16
+New Mexico,PD,24,24,22
+New Mexico,too little clean data,2,0,0
+Iowa,all,138,131,80
+Iowa,HC,44,44,32
+Iowa,PD,87,87,48
+Iowa,too little clean data,7,0,0

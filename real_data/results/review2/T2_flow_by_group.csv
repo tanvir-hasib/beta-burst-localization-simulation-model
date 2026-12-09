@@ -1,0 +1,7 @@
+dataset,group,recordings,recordings_excluded_in_preprocessing,subjects_after_preprocessing,lost_at_40s_criterion,enough_clean_data,passed_gate
+San Diego,PD,30,2,14,0,14,14
+San Diego,HC,16,5,11,0,11,9
+New Mexico,PD,50,2,25,1,24,22
+New Mexico,HC,25,6,19,1,18,16
+Iowa,PD,100,7,93,6,87,48
+Iowa,HC,49,4,45,1,44,32

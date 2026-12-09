@@ -1,0 +1,37 @@
+set,test,n,value,effect_rb,p,p_rate
+"real, all subject × hand","PMBR, L hand",85,envelope post/move ×1.29; bursts 1.24 vs 0.64 /s,0.9961696306429548,7.496676514329561e-16,2.6568235013645615e-15
+"real, all subject × hand","PMBR, R hand",84,envelope post/move ×1.26; bursts 1.24 vs 0.70 /s,1.0,8.553276089142603e-16,1.1821753202709679e-15
+"real, all subject × hand",dSPM: peak contralateral,166,"76/166 contra, 42 ipsi, 48 midline",,0.0011213325258679452,
+"real, all subject × hand","dSPM: lateralization index (contra − ipsi, ±20 mm of M1 hand)",166,median 0.101,0.5229781401053315,2.5462235501353667e-09,
+"real, all subject × hand",dSPM: hemispheric index flips between hands (L-hand − R-hand),79,"median HI: L-hand 0.105, R-hand -0.104",0.720886075949367,1.3004867800138955e-08,
+"real, all subject × hand",dSPM: distance of peak to contralateral M1 hand (observed vs simulation-expected),166,observed median 45.8 mm (IQR 30.5–65.8); expected median 25.0 mm; within 20 mm 0.08,,,
+"real, all subject × hand",dSPM: region of the peak,166,L_M1_hand 0.28; L_SMA 0.27; R_M1_hand 0.22; R_PMd 0.14; L_PMd 0.09,,,
+"real, all subject × hand",LCMV: peak contralateral,166,"95/166 contra, 45 ipsi, 26 midline",,1.4387872738134897e-05,
+"real, all subject × hand","LCMV: lateralization index (contra − ipsi, ±20 mm of M1 hand)",164,median 0.215,0.46755358462675534,1.0330043365656823e-07,
+"real, all subject × hand",LCMV: hemispheric index flips between hands (L-hand − R-hand),77,"median HI: L-hand 0.142, R-hand -0.221",0.6383616383616384,5.672359170906713e-07,
+"real, all subject × hand",LCMV: distance of peak to contralateral M1 hand (observed vs simulation-expected),166,observed median 37.8 mm (IQR 17.5–75.0); expected median 21.4 mm; within 20 mm 0.29,,,
+"real, all subject × hand",LCMV: region of the peak,166,L_M1_hand 0.31; R_M1_hand 0.30; L_PMd 0.14; R_PMd 0.14; L_SMA 0.10,,,
+"real, gate passed (primary fit)","PMBR, L hand",61,envelope post/move ×1.39; bursts 1.26 vs 0.63 /s,0.994711792702274,7.122060832699492e-12,1.0569022776218415e-11
+"real, gate passed (primary fit)","PMBR, R hand",65,envelope post/move ×1.31; bursts 1.30 vs 0.66 /s,1.0,1.2025525149230378e-12,1.2025525149230378e-12
+"real, gate passed (primary fit)",dSPM: peak contralateral,124,"58/124 contra, 25 ipsi, 41 midline",,0.00018917138158038935,
+"real, gate passed (primary fit)","dSPM: lateralization index (contra − ipsi, ±20 mm of M1 hand)",124,median 0.123,0.5618064516129032,2.8377668818524258e-08,
+"real, gate passed (primary fit)",dSPM: hemispheric index flips between hands (L-hand − R-hand),52,"median HI: L-hand 0.155, R-hand -0.129",0.7489114658925979,1.306110980210408e-06,
+"real, gate passed (primary fit)",dSPM: distance of peak to contralateral M1 hand (observed vs simulation-expected),124,observed median 43.8 mm (IQR 28.8–56.9); expected median 24.4 mm; within 20 mm 0.10,,,
+"real, gate passed (primary fit)",dSPM: region of the peak,124,L_SMA 0.31; L_M1_hand 0.27; R_M1_hand 0.19; R_PMd 0.13; L_PMd 0.11,,,
+"real, gate passed (primary fit)",LCMV: peak contralateral,124,"72/124 contra, 34 ipsi, 18 midline",,0.00014226430945812592,
+"real, gate passed (primary fit)","LCMV: lateralization index (contra − ipsi, ±20 mm of M1 hand)",124,median 0.208,0.4670967741935484,3.187505658477281e-06,
+"real, gate passed (primary fit)",LCMV: hemispheric index flips between hands (L-hand − R-hand),52,"median HI: L-hand 0.117, R-hand -0.223",0.6661828737300436,1.4570663088549051e-05,
+"real, gate passed (primary fit)",LCMV: distance of peak to contralateral M1 hand (observed vs simulation-expected),124,observed median 34.4 mm (IQR 16.9–61.1); expected median 20.7 mm; within 20 mm 0.34,,,
+"real, gate passed (primary fit)",LCMV: region of the peak,124,L_M1_hand 0.34; R_M1_hand 0.24; R_PMd 0.17; L_PMd 0.15; L_SMA 0.10,,,
+"real, gate passed (harmonic-safe fit)","PMBR, L hand",60,envelope post/move ×1.37; bursts 1.26 vs 0.63 /s,0.994535519125683,1.0488314032044358e-11,1.5666513433109742e-11
+"real, gate passed (harmonic-safe fit)","PMBR, R hand",62,envelope post/move ×1.33; bursts 1.31 vs 0.65 /s,1.0,3.788882631168001e-12,3.788882631168001e-12
+"real, gate passed (harmonic-safe fit)",dSPM: peak contralateral,120,"55/120 contra, 24 ipsi, 41 midline",,0.0003196988836821763,
+"real, gate passed (harmonic-safe fit)","dSPM: lateralization index (contra − ipsi, ±20 mm of M1 hand)",120,median 0.123,0.5581267217630854,5.608109688350683e-08,
+"real, gate passed (harmonic-safe fit)",dSPM: hemispheric index flips between hands (L-hand − R-hand),50,"median HI: L-hand 0.155, R-hand -0.129",0.7474509803921568,4.1189210975289825e-07,
+"real, gate passed (harmonic-safe fit)",dSPM: distance of peak to contralateral M1 hand (observed vs simulation-expected),120,observed median 43.8 mm (IQR 28.8–56.9); expected median 24.4 mm; within 20 mm 0.11,,,
+"real, gate passed (harmonic-safe fit)",dSPM: region of the peak,120,L_SMA 0.32; L_M1_hand 0.26; R_M1_hand 0.17; R_PMd 0.13; L_PMd 0.12,,,
+"real, gate passed (harmonic-safe fit)",LCMV: peak contralateral,120,"70/120 contra, 32 ipsi, 18 midline",,0.0001066956267059324,
+"real, gate passed (harmonic-safe fit)","LCMV: lateralization index (contra − ipsi, ±20 mm of M1 hand)",120,median 0.208,0.4581267217630854,6.647901738648212e-06,
+"real, gate passed (harmonic-safe fit)",LCMV: hemispheric index flips between hands (L-hand − R-hand),50,"median HI: L-hand 0.098, R-hand -0.223",0.6423529411764706,1.8167887082753964e-05,
+"real, gate passed (harmonic-safe fit)",LCMV: distance of peak to contralateral M1 hand (observed vs simulation-expected),120,observed median 34.1 mm (IQR 16.8–59.7); expected median 20.7 mm; within 20 mm 0.34,,,
+"real, gate passed (harmonic-safe fit)",LCMV: region of the peak,120,L_M1_hand 0.34; R_M1_hand 0.23; R_PMd 0.17; L_PMd 0.15; L_SMA 0.11,,,
